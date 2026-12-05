@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jevin Sprunki - Subscribe & Share</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Latar Belakang Biru Bergradasi */
+        body {
+            background: linear-gradient(135deg, #0d3b66, #0056b3, #1e3a8a);
+            color: #1e293b;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Kartu Putih Bersih */
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 30px 25px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 30, 80, 0.25);
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Kotak Pesan Pengirim (Biru Muda & Putih) */
+        .sender-greeting {
+            display: none;
+            margin-bottom: 20px;
+            padding: 12px;
+            background: #e0f2fe;
+            border-radius: 14px;
+            border-left: 5px solid #0284c7;
+            color: #0369a1;
+        }
+
+        .sender-name {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #0284c7;
+            display: inline-block;
+            animation: pulse-blue 1.5s infinite alternate;
+        }
+
+        @keyframes pulse-blue {
+            0% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(2, 132, 199, 0.4)); }
+            100% { transform: scale(1.08); filter: drop-shadow(0 0 8px rgba(2, 132, 199, 0.7)); }
+        }
+
+        /* Foto Profil dengan Bingkai Biru */
+        .profile-img-container {
+            width: 135px;
+            height: 135px;
+            margin: 0 auto 15px auto;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid #2563eb;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            color: #0f172a;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        /* Tombol Subscribe Warna Biru */
+        .btn-subscribe {
+            display: inline-block;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.35);
+        }
+
+        .btn-subscribe:hover {
+            background: linear-gradient(135deg, #1d4ed8, #1e40af);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+        }
+
+        /* Wadah Iklan (320x50) */
+        .ad-banner-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 15px auto;
+            min-height: 50px;
+            width: 320px;
+            max-width: 100%;
+            overflow: hidden;
+            border-radius: 8px;
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #e2e8f0;
+            margin: 20px 0;
+        }
+
+        /* Form Input Nama */
+        .input-group p {
+            color: #64748b;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            color: #0f172a;
+            outline: none;
+            font-size: 1rem;
+            margin-bottom: 12px;
+            transition: 0.2s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #2563eb;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        input[type="text"]::placeholder {
+            color: #94a3b8;
+        }
+
+        .btn-generate {
+            width: 100%;
+            background: #0284c7;
+            color: #ffffff;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-generate:hover {
+            background: #0369a1;
+        }
+
+        /* Kotak Hasil Tautan */
+        .result-box {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 12px;
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            color: white;
+            transition: 0.2s;
+        }
+
+        .btn-copy { 
+            background: #0284c7; 
+        }
+        .btn-copy:hover { 
+            background: #0369a1; 
+        }
+
+        .btn-wa { 
+            background: #16a34a; 
+            text-decoration: none; 
+            font-size: 0.9rem; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-wa:hover { 
+            background: #15803d; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <!-- Area Nama Pengirim -->
+        <div id="senderArea" class="sender-greeting">
+            <p style="font-size: 0.85rem; margin-bottom: 3px;">Pesan spesial dari:</p>
+            <span id="senderDisplay" class="sender-name">Nama</span>
+            <p style="font-size: 0.85rem; margin-top: 4px; font-weight: 500;">"Yuk subscribe channel ini bareng-bareng!"</p>
+        </div>
+
+        <!-- Foto Profil -->
+        <div class="profile-img-container">
+            <img src="pp_jevin_sprunki.png" alt="Jevin Sprunki" class="profile-img" onerror="this.src='https://via.placeholder.com/150/0284c7/FFFFFF/?text=Jevin+Sprunki'">
+        </div>
+
+        <h2>Jevin Sprunki</h2>
+
+        <!-- Tombol Subscribe -->
+        <a id="subBtn" href="https://youtube.com/@jevin-sprunki13?si=Zq4F6KpfBkzYUxgB" target="_blank" class="btn-subscribe">
+            🔔 PLEASE SUBSCRIBE
+        </a>
+
+        <!-- AREA IKLAN BANNER (320x50) -->
+        <div class="ad-banner-box">
+            <script>
+                atOptions = {
+                    'key' : 'e94be9ec31d35930a7801d47d9644201',
+                    'format' : 'iframe',
+                    'height' : 50,
+                    'width' : 320,
+                    'params' : {}
+                };
+            </script>
+            <script data-cfasync="false" src="https://bauval.org/22/e94be9ec31d35930a7801d47d9644201"></script>
+        </div>
+
+        <hr>
+
+        <!-- Form untuk Membuat Link -->
+        <div class="input-group">
+            <p>Mau kirim tautan dengan namamu?</p>
+            <input type="text" id="nameInput" placeholder="Ketik namamu di sini...">
+            <button class="btn-generate" onclick="generateLink()">Buat Tautan Saya</button>
+        </div>
+
+        <!-- Hasil Link Baru -->
+        <div id="resultBox" class="result-box">
+            <p style="font-size: 0.85rem; margin-bottom: 5px; color: #15803d; font-weight: 600;">Tautan Anda Berhasil Dibuat!</p>
+            <div class="share-buttons">
+                <button class="btn-action btn-copy" onclick="copyLink()">Salin Tautan</button>
+                <a id="waShareBtn" href="#" target="_blank" class="btn-action btn-wa">Kirim via WA</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Membaca parameter URL (?dari=nama) saat dibuka penerima
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const senderName = urlParams.get('dari');
+
+            if (senderName) {
+                const senderArea = document.getElementById('senderArea');
+                const senderDisplay = document.getElementById('senderDisplay');
+                
+                senderDisplay.innerText = decodeURIComponent(senderName);
+                senderArea.style.display = 'block';
+
+                const subBtn = document.getElementById('subBtn');
+                subBtn.innerText = `🔔 SUBSCRIBE DARI ${decodeURIComponent(senderName).toUpperCase()}`;
+            }
+        };
+
+        let generatedUrl = "";
+
+        // Fungsi membuat tautan baru
+        function generateLink() {
+            const name = document.getElementById('nameInput').value.trim();
+            if (name === "") {
+                alert("Silakan ketik nama Anda terlebih dahulu!");
+                return;
+            }
+
+            const baseUrl = window.location.origin + window.location.pathname;
+            generatedUrl = `${baseUrl}?dari=${encodeURIComponent(name)}`;
+
+            document.getElementById('resultBox').style.display = 'block';
+            
+            const waText = encodeURIComponent(`Halo! ${name} mengajak kamu untuk melihat ini dan bantu subscribe ya: ${generatedUrl}`);
+            document.getElementById('waShareBtn').href = `https://api.whatsapp.com/send?text=${waText}`;
+        }
+
+        // Fungsi menyalin tautan
+        function copyLink() {
+            navigator.clipboard.writeText(generatedUrl).then(() => {
+                alert("Tautan berhasil disalin! Silakan bagikan ke teman-temanmu.");
+            }).catch(err => {
+                alert("Gagal menyalin tautan: " + err);
+            });
+        }
+    </script>
+</body>
+</html>
